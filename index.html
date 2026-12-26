@@ -99,6 +99,26 @@
             accent-color: #00ffcc;
         }
 
+        #resetButton {
+            border: 1px solid rgba(255, 0, 85, 0.55);
+            border-radius: 18px;
+            padding: 9px 15px;
+            background: rgba(255, 0, 85, 0.12);
+            color: #ff668f;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        #resetButton:hover,
+        #resetButton:focus-visible {
+            background: rgba(255, 0, 85, 0.25);
+            color: #ffffff;
+            outline: none;
+        }
+
         #status-indicator {
             font-weight: bold;
             padding: 5px 12px;
@@ -222,6 +242,8 @@
             <label>Mode:</label>
             <span id="status-indicator" class="status-pause">LOADING...</span>
         </div>
+
+        <button id="resetButton" type="button" aria-label="Clear all drawings">Reset</button>
     </div>
 
     <div id="app-container">
@@ -259,10 +281,17 @@
         // Controls
         const colorPicker = document.getElementById('colorPicker');
         const brushSizeSlider = document.getElementById('brushSize');
+        const resetButton = document.getElementById('resetButton');
 
         // Track last known position for drawing lines
         let lastX = null;
         let lastY = null;
+
+        resetButton.addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+            lastX = null;
+            lastY = null;
+        });
 
         // Set explicit canvas internal dimensions
         function resizeCanvas() {
